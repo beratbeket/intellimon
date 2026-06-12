@@ -29,15 +29,15 @@ def system_monitor():
 
 def metrik_al():  # Ayrı yaptım döngü ayrı çalışsın veriyi istediğimizde alalım
     if cpu_list:
-        cpu_anlik = cpu_list[0]
-        ram_anlik = ram_list[0]
+        cpu_anlik = cpu_list[-1]
+        ram_anlik = ram_list[-1]
     else:
         cpu_anlik = 0
         ram_anlik = 0
-        cpu_oran = cpu_anlik / 100.0
-        cpu_bar = "█" * int(cpu_oran * 30) + "-" * \
-            (30 - int(cpu_oran * 30))
-        ram_oran = ram_anlik / 100.0
-        ram_bar = "█" * int(ram_oran * 30) + "-" * \
-            (30 - int(ram_oran * 30))
+    cpu_oran = cpu_anlik / 100.0
+    cpu_bar = "█" * int(cpu_oran * 30) + "-" * \
+        (30 - int(cpu_oran * 30))
+    ram_oran = ram_anlik / 100.0
+    ram_bar = "█" * int(ram_oran * 30) + "-" * \
+        (30 - int(ram_oran * 30))
     return list(cpu_list), list(ram_list), log_sayisi, anomali_sayisi, cpu_bar, ram_bar

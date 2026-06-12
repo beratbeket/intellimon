@@ -3,11 +3,12 @@ from sklearn.linear_model import LinearRegression
 import numpy as np
 
 def metrik_tahmin_et(cpu_listesi,ram_listesi):
-    if len(cpu_listesi) < 10: return "Yetersiz veri, veri bekleniyor..."
+    if len(cpu_listesi) < 10: return "Yetersiz veri, veri bekleniyor...","",0
     X = pd.DataFrame(range(len(cpu_listesi)))
     model = LinearRegression().fit(X, cpu_listesi)
     
-    tahmin = model.predict([[len(cpu_listesi) + 10]])[0]
+    X_predict = pd.DataFrame([[len(cpu_listesi) + 10]])
+    tahmin = model.predict(X_predict)[0]
     tahmin = max(0,min(100,tahmin))
 
     # if len(cpu_listesi) < 10: return "Yetersiz veri, veri bekleniyor..."
@@ -26,4 +27,4 @@ def metrik_tahmin_et(cpu_listesi,ram_listesi):
     else:
         ok = "---"
     
-    return f"%{tahmin:.2f}", ok, egim
+    return f"{tahmin:.2f}", ok, egim
